@@ -144,7 +144,10 @@ their own.
   pgbench threads: 1 thread for 1 client, 4 for 20.
 - Each (case, arm, concurrency) gets one 10-second warmup run, discarded,
   then 3 measured runs of 30 seconds.
-- Order: dataset `1x` first, then `10x`. Within a dataset, by concurrency
+- Order: dataset `1x` first, then `10x`. Per dataset: load, answer agreement
+  (section 10), refresh cost (section 9), query runs, plans (section 8). The
+  last refresh of section 9 leaves the views that the query runs read.
+- Query runs: by concurrency
   (1, then 20), then by repeat. Inside a repeat every case runs both arms back
   to back. Repeats 1 and 3 run before first; repeat 2 runs after first.
 - No writes run during the query cases.
@@ -174,8 +177,8 @@ For every statement of the six cases, both arms, on both datasets
   (custom plan);
 - the same statement run with `PREPARE` and `EXPLAIN (ANALYZE, BUFFERS)
   EXECUTE` under `plan_cache_mode = force_generic_plan`;
-- which plan the plan cache settles on in `auto` mode: execute the prepared
-  statement 10 times, then read `generic_plans` and `custom_plans` from
+- which plan the plan cache settles on in `auto` mode: prepare the statement
+  again, execute it 10 times, then read `generic_plans` and `custom_plans` from
   `pg_prepared_statements`.
 
 Plans are captured after the query runs of each dataset, so caches are warm,
@@ -185,8 +188,9 @@ as they are during the measured runs.
 
 The three statements of `refresh_analytics_views()`
 (`REFRESH MATERIALIZED VIEW CONCURRENTLY` on each view) run as one pgbench
-transaction, 1 client, 5 transactions (`-t 5 -r -l`), on each dataset after its
-query runs and plans.
+transaction, 1 client, 5 transactions (`-t 5 -r -l`), on each dataset right
+after the agreement check and before the query runs, while the data still fills
+nearly a whole day.
 
 - Reported: per-call latency, and the per-statement mean.
 - Derived: the share of one backend that the refresh keeps busy at the
@@ -198,8 +202,9 @@ query runs and plans.
 
 ## 10. Answer agreement
 
-For `W` of 1 hour and 24 hours, on each dataset, in one transaction so
-`now()` is fixed (`agreement.sql`):
+For `W` of 1 hour and 24 hours, on each dataset, right after the load (the
+data ends at `T_ref`, so later the windows that end at `now()` would hold less
+data), in one transaction so `now()` is fixed (`agreement.sql`):
 
 1. refresh the three views, which use the transaction's `now()`;
 2. run the before and after statements with `start = now() - W` and
