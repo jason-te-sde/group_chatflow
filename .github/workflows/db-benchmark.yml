@@ -1,0 +1,99 @@
+name: db-benchmark
+
+on:
+  push:
+    paths:
+      - "database/**"
+      - "consumer-v3/src/main/java/edu/northeastern/cs6650/consumer/service/AnalyticsService.java"
+      - ".github/workflows/db-benchmark.yml"
+  pull_request:
+    paths:
+      - "database/**"
+      - "consumer-v3/src/main/java/edu/northeastern/cs6650/consumer/service/AnalyticsService.java"
+      - ".github/workflows/db-benchmark.yml"
+  workflow_dispatch:
+
+jobs:
+  harness:
+    name: unit tests and end-to-end smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: smoke-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: database/benchmark
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unit tests
+        run: python3 -m unittest -v
+
+      - name: Install the PostgreSQL 17 client (psql, pgbench)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q postgresql-client-17
+          pgbench --version
+
+      - name: Smoke run (tiny dataset, 1-second runs; not results)
+        env:
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: postgres
+          PGPASSWORD: smoke-only
+          PGSSLMODE: disable
+          ADMIN_DB: postgres
+          DATASETS: "tiny:20000"
+          CHUNK_ROWS: "50000"
+          RUN_SECONDS: "1"
+          WARMUP_SECONDS: "1"
+          REPEATS: "2"
+          CLIENT_LEVELS: "1 4"
+          STEP_TIMEOUT: "300"
+        run: ./run.sh "$RUNNER_TEMP/smoke"
+
+      - name: Summarize and check the smoke actually ran every step
+        run: |
+          python3 summarize.py "$RUNNER_TEMP/smoke"
+          python3 - "$RUNNER_TEMP/smoke" <<'PY'
+          import json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          data = json.loads((root / "summary.json").read_text())["tiny"]
+          cases = data["cases"]
+          assert len(cases) == 6, f"expected 6 cases, got {sorted(cases)}"
+          for case, arms in cases.items():
+              for arm in ("before", "after"):
+                  for clients in ("1", "4"):
+                      stats = arms[arm][clients]
+                      assert stats["runs"] == 2 and stats["n"] > 0 and stats["failed"] == 0, (case, arm, clients, stats)
+          assert data["refresh"]["n"] == 5, data["refresh"]
+          agreement = (root / "tiny" / "agreement.txt").read_text()
+          assert agreement.count("===") == 4 and "ERROR" not in agreement, agreement
+          for window, statements in (("1h", 2 * (1 + 9)), ("24h", 2 * (3 + 9))):
+              text = (root / "tiny" / f"plans_{window}.txt").read_text()
+              # custom and generic plan per statement
+              assert text.count("QUERY PLAN") == 2 * statements, (window, text.count("QUERY PLAN"))
+          print("smoke ok:", len(cases), "cases, refresh, agreement and plans present")
+          PY
+          cat "$RUNNER_TEMP/smoke/tables.md"
+
+      - name: Keep the smoke output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-benchmark-smoke
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: warn
