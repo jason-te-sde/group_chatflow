@@ -41,7 +41,7 @@ jobs:
 
       - name: Install psql and pgbench 17 (same script as the client machine)
         run: |
-          sudo bash database/benchmark/setup-client.sh
+          sudo bash setup-client.sh
           pgbench --version | grep -q ' 17\.'
 
       - name: Smoke run (tiny dataset, 1-second runs; not results)
