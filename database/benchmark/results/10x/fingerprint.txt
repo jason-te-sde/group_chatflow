@@ -1,0 +1,20 @@
+   rows   | users  | rooms |  user_hash_sum  |          min           |             max              | rows_24h | rows_1h 
+----------+--------+-------+-----------------+------------------------+------------------------------+----------+---------
+ 35000000 | 100000 |    20 | -70300001906772 | 2026-12-06 13:47:51+00 | 2026-12-13 13:47:50.98272+00 |  5000000 |  208333
+(1 row)
+
+          view          | count  
+------------------------+--------
+ mv_top_users           | 100000
+ mv_top_rooms           |     20
+ mv_messages_per_minute |   1431
+(3 rows)
+
+        relname         | total_size 
+------------------------+------------
+ messages               | 11 GB
+ mv_messages_per_minute | 144 kB
+ mv_top_rooms           | 32 kB
+ mv_top_users           | 6848 kB
+(4 rows)
+

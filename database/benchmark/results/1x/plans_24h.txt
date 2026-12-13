@@ -1,0 +1,1008 @@
+=== per_minute_24h_before_1: custom plan
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=66239.32..76508.14 rows=513441 width=16) (actual time=169.154..246.668 rows=1441 loops=1)
+   Group Key: (date_trunc('minute'::text, created_at))
+   Buffers: shared hit=1923, temp read=734 written=735
+   ->  Sort  (cost=66239.32..67522.92 rows=513441 width=8) (actual time=169.142..208.080 rows=500000 loops=1)
+         Sort Key: (date_trunc('minute'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1923, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..13527.85 rows=513441 width=8) (actual time=0.030..115.345 rows=500000 loops=1)
+               Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=169
+ Planning Time: 0.532 ms
+ Execution Time: 247.806 ms
+(16 rows)
+
+=== per_minute_24h_before_1: generic plan
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=1695.40..2045.38 rows=17499 width=16) (actual time=163.690..241.972 rows=1441 loops=1)
+   Group Key: (date_trunc('minute'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=1695.40..1739.15 rows=17499 width=8) (actual time=163.676..203.412 rows=500000 loops=1)
+         Sort Key: (date_trunc('minute'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..462.16 rows=17499 width=8) (actual time=0.029..117.231 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.161 ms
+ Execution Time: 243.049 ms
+(13 rows)
+
+=== per_minute_24h_before_1: plan cache choice after 10 executions
+          name           | generic_plans | custom_plans 
+-------------------------+---------------+--------------
+ per_minute_24h_before_1 |             5 |            5
+(1 row)
+
+=== per_minute_24h_after_1: custom plan
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_mv_messages_per_minute_bucket on mv_messages_per_minute  (cost=0.28..43.06 rows=1439 width=16) (actual time=0.018..0.231 rows=1439 loops=1)
+   Index Cond: ((bucket >= date_trunc('minute'::text, '2026-12-12 13:04:59+00'::timestamp with time zone)) AND (bucket <= date_trunc('minute'::text, '2026-12-13 13:04:59+00'::timestamp with time zone)))
+   Buffers: shared hit=14
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=31
+ Planning Time: 0.200 ms
+ Execution Time: 0.302 ms
+(8 rows)
+
+=== per_minute_24h_after_1: generic plan
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_mv_messages_per_minute_bucket on mv_messages_per_minute  (cost=0.28..2.46 rows=7 width=16) (actual time=0.025..0.218 rows=1439 loops=1)
+   Index Cond: ((bucket >= date_trunc('minute'::text, $1)) AND (bucket <= date_trunc('minute'::text, $2)))
+   Buffers: shared hit=14
+ Planning Time: 0.060 ms
+ Execution Time: 0.287 ms
+(5 rows)
+
+=== per_minute_24h_after_1: plan cache choice after 10 executions
+          name          | generic_plans | custom_plans 
+------------------------+---------------+--------------
+ per_minute_24h_after_1 |             5 |            5
+(1 row)
+
+=== top_users_24h_before_1: custom plan
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=17395.78..17395.80 rows=5 width=13) (actual time=275.125..275.129 rows=5 loops=1)
+   Buffers: shared hit=1923
+   ->  Sort  (cost=17395.78..17638.58 rows=97120 width=13) (actual time=275.123..275.125 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1923
+         ->  HashAggregate  (cost=14811.46..15782.66 rows=97120 width=13) (actual time=229.982..257.808 rows=99321 loops=1)
+               Group Key: user_id
+               Batches: 1  Memory Usage: 9489kB
+               Buffers: shared hit=1920
+               ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..12244.25 rows=513441 width=5) (actual time=0.018..54.759 rows=500000 loops=1)
+                     Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+                     Heap Fetches: 0
+                     Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=19
+ Planning Time: 0.151 ms
+ Execution Time: 275.755 ms
+(19 rows)
+
+=== top_users_24h_before_1: generic plan
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1787.87..1791.88 rows=1605 width=13) (actual time=293.823..293.828 rows=5 loops=1)
+   Buffers: shared hit=1920
+   ->  Sort  (cost=1787.87..1828.00 rows=16054 width=13) (actual time=293.820..293.823 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1920
+         ->  HashAggregate  (cost=505.91..666.45 rows=16054 width=13) (actual time=251.182..276.988 rows=99321 loops=1)
+               Group Key: user_id
+               Batches: 1  Memory Usage: 9489kB
+               Buffers: shared hit=1920
+               ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..418.41 rows=17499 width=5) (actual time=0.026..62.779 rows=500000 loops=1)
+                     Index Cond: ((created_at >= $1) AND (created_at <= $2))
+                     Heap Fetches: 0
+                     Buffers: shared hit=1920
+ Planning Time: 0.154 ms
+ Execution Time: 294.014 ms
+(16 rows)
+
+=== top_users_24h_before_1: plan cache choice after 10 executions
+          name          | generic_plans | custom_plans 
+------------------------+---------------+--------------
+ top_users_24h_before_1 |             5 |            5
+(1 row)
+
+=== top_users_24h_after_1: custom plan
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3218.82..3218.83 rows=5 width=13) (actual time=15.491..15.494 rows=5 loops=1)
+   Buffers: shared hit=579
+   ->  Sort  (cost=3218.82..3467.11 rows=99318 width=13) (actual time=15.488..15.490 rows=5 loops=1)
+         Sort Key: message_count DESC, user_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=579
+         ->  Seq Scan on mv_top_users  (cost=0.00..1569.18 rows=99318 width=13) (actual time=0.010..6.145 rows=99318 loops=1)
+               Buffers: shared hit=576
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=25
+ Planning Time: 0.116 ms
+ Execution Time: 15.517 ms
+(13 rows)
+
+=== top_users_24h_after_1: generic plan
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=9812.46..9837.29 rows=9932 width=13) (actual time=15.618..15.621 rows=5 loops=1)
+   Buffers: shared hit=576
+   ->  Sort  (cost=9812.46..10060.75 rows=99318 width=13) (actual time=15.614..15.615 rows=5 loops=1)
+         Sort Key: message_count DESC, user_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=576
+         ->  Seq Scan on mv_top_users  (cost=0.00..1569.18 rows=99318 width=13) (actual time=0.008..6.080 rows=99318 loops=1)
+               Buffers: shared hit=576
+ Planning Time: 0.081 ms
+ Execution Time: 15.649 ms
+(10 rows)
+
+=== top_users_24h_after_1: plan cache choice after 10 executions
+         name          | generic_plans | custom_plans 
+-----------------------+---------------+--------------
+ top_users_24h_after_1 |             0 |           10
+(1 row)
+
+=== top_rooms_24h_before_1: custom plan
+                                                                                          QUERY PLAN                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=45584.97..45584.98 rows=5 width=10) (actual time=75.541..77.620 rows=5 loops=1)
+   Buffers: shared hit=13159
+   ->  Sort  (cost=45584.97..45585.02 rows=20 width=10) (actual time=75.539..77.616 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=13159
+         ->  Finalize GroupAggregate  (cost=45579.57..45584.63 rows=20 width=10) (actual time=75.497..77.607 rows=20 loops=1)
+               Group Key: room_id
+               Buffers: shared hit=13159
+               ->  Gather Merge  (cost=45579.57..45584.23 rows=40 width=10) (actual time=75.489..77.589 rows=60 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=13159
+                     ->  Sort  (cost=44579.54..44579.59 rows=20 width=10) (actual time=70.872..70.875 rows=20 loops=3)
+                           Sort Key: room_id
+                           Sort Method: quicksort  Memory: 25kB
+                           Buffers: shared hit=13159
+                           Worker 0:  Sort Method: quicksort  Memory: 25kB
+                           Worker 1:  Sort Method: quicksort  Memory: 25kB
+                           ->  Partial HashAggregate  (cost=44578.91..44579.11 rows=20 width=10) (actual time=70.816..70.820 rows=20 loops=3)
+                                 Group Key: room_id
+                                 Batches: 1  Memory Usage: 24kB
+                                 Buffers: shared hit=13143
+                                 Worker 0:  Batches: 1  Memory Usage: 24kB
+                                 Worker 1:  Batches: 1  Memory Usage: 24kB
+                                 ->  Parallel Index Scan using idx_messages_time_user on messages  (cost=0.43..43509.24 rows=213934 width=2) (actual time=0.038..33.806 rows=166667 loops=3)
+                                       Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+                                       Buffers: shared hit=13143
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.157 ms
+ Execution Time: 77.671 ms
+(33 rows)
+
+=== top_rooms_24h_before_1: generic plan
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7450.66..7450.67 rows=2 width=10) (actual time=195.821..195.825 rows=5 loops=1)
+   Buffers: shared hit=11330
+   ->  Sort  (cost=7450.66..7450.71 rows=20 width=10) (actual time=195.819..195.821 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=11330
+         ->  HashAggregate  (cost=7450.03..7450.23 rows=20 width=10) (actual time=195.801..195.805 rows=20 loops=1)
+               Group Key: room_id
+               Batches: 1  Memory Usage: 24kB
+               Buffers: shared hit=11330
+               ->  Index Scan using idx_messages_time_user on messages  (cost=0.43..7362.53 rows=17499 width=2) (actual time=0.029..93.835 rows=500000 loops=1)
+                     Index Cond: ((created_at >= $1) AND (created_at <= $2))
+                     Buffers: shared hit=11330
+ Planning Time: 0.154 ms
+ Execution Time: 195.871 ms
+(15 rows)
+
+=== top_rooms_24h_before_1: plan cache choice after 10 executions
+          name          | generic_plans | custom_plans 
+------------------------+---------------+--------------
+ top_rooms_24h_before_1 |             5 |            5
+(1 row)
+
+=== top_rooms_24h_after_1: custom plan
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.53..1.54 rows=5 width=10) (actual time=0.018..0.019 rows=5 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.53..1.58 rows=20 width=10) (actual time=0.017..0.018 rows=5 loops=1)
+         Sort Key: message_count DESC, room_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1
+         ->  Seq Scan on mv_top_rooms  (cost=0.00..1.20 rows=20 width=10) (actual time=0.007..0.009 rows=20 loops=1)
+               Buffers: shared hit=1
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=25
+ Planning Time: 0.109 ms
+ Execution Time: 0.028 ms
+(13 rows)
+
+=== top_rooms_24h_after_1: generic plan
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.63..1.64 rows=2 width=10) (actual time=0.016..0.017 rows=5 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.63..1.68 rows=20 width=10) (actual time=0.014..0.014 rows=5 loops=1)
+         Sort Key: message_count DESC, room_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1
+         ->  Seq Scan on mv_top_rooms  (cost=0.00..1.20 rows=20 width=10) (actual time=0.006..0.008 rows=20 loops=1)
+               Buffers: shared hit=1
+ Planning Time: 0.037 ms
+ Execution Time: 0.027 ms
+(10 rows)
+
+=== top_rooms_24h_after_1: plan cache choice after 10 executions
+         name          | generic_plans | custom_plans 
+-----------------------+---------------+--------------
+ top_rooms_24h_after_1 |             5 |            5
+(1 row)
+
+=== request_24h_before_1: custom plan
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..863.64 rows=1000 width=109) (actual time=0.019..0.715 rows=1000 loops=1)
+   Buffers: shared hit=349
+   ->  Index Scan using idx_messages_room_time on messages  (cost=0.43..21983.73 rows=25467 width=109) (actual time=0.019..0.636 rows=1000 loops=1)
+         Index Cond: (((room_id)::text = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Buffers: shared hit=349
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=52
+ Planning Time: 0.227 ms
+ Execution Time: 0.773 ms
+(10 rows)
+
+=== request_24h_before_1: generic plan
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..90.18 rows=88 width=109) (actual time=0.022..0.620 rows=1000 loops=1)
+   Buffers: shared hit=349
+   ->  Index Scan using idx_messages_room_time on messages  (cost=0.43..892.82 rows=875 width=109) (actual time=0.020..0.543 rows=1000 loops=1)
+         Index Cond: (((room_id)::text = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+         Buffers: shared hit=349
+ Planning Time: 0.096 ms
+ Execution Time: 0.678 ms
+(7 rows)
+
+=== request_24h_before_1: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_1 |             5 |            5
+(1 row)
+
+=== request_24h_before_2: custom plan
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.54 rows=5 width=109) (actual time=0.023..0.032 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan using idx_messages_user_time on messages  (cost=0.43..6.54 rows=5 width=109) (actual time=0.022..0.030 rows=5 loops=1)
+         Index Cond: (((user_id)::text = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Buffers: shared hit=8
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.143 ms
+ Execution Time: 0.048 ms
+(10 rows)
+
+=== request_24h_before_2: generic plan
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.45 rows=1 width=109) (actual time=0.018..0.023 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan using idx_messages_user_time on messages  (cost=0.43..2.45 rows=1 width=109) (actual time=0.016..0.021 rows=5 loops=1)
+         Index Cond: (((user_id)::text = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+         Buffers: shared hit=8
+ Planning Time: 0.094 ms
+ Execution Time: 0.039 ms
+(7 rows)
+
+=== request_24h_before_2: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_2 |             5 |            5
+(1 row)
+
+=== request_24h_before_3: custom plan
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=54894.73..54894.74 rows=1 width=8) (actual time=264.005..264.007 rows=1 loops=1)
+   Buffers: shared hit=62940
+   ->  Index Only Scan using idx_messages_user_time on messages  (cost=0.43..53611.13 rows=513441 width=5) (actual time=0.016..215.577 rows=500000 loops=1)
+         Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Heap Fetches: 0
+         Buffers: shared hit=62940
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.085 ms
+ Execution Time: 264.036 ms
+(11 rows)
+
+=== request_24h_before_3: generic plan
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1739.15..1739.16 rows=1 width=8) (actual time=1181.705..1181.707 rows=1 loops=1)
+   Buffers: shared hit=1920, temp read=607 written=609
+   ->  Sort  (cost=1651.65..1695.40 rows=17499 width=5) (actual time=1013.027..1128.723 rows=500000 loops=1)
+         Sort Key: user_id
+         Sort Method: external merge  Disk: 4856kB
+         Buffers: shared hit=1920, temp read=607 written=609
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..418.41 rows=17499 width=5) (actual time=0.028..60.700 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.148 ms
+ Execution Time: 1182.573 ms
+(12 rows)
+
+=== request_24h_before_3: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_3 |             5 |            5
+(1 row)
+
+=== request_24h_before_4: custom plan
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.76..2.80 rows=17 width=10) (actual time=0.055..0.056 rows=18 loops=1)
+   Sort Key: (max(created_at)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=20
+   ->  GroupAggregate  (cost=0.43..2.41 rows=17 width=10) (actual time=0.028..0.045 rows=18 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=20
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..2.06 rows=36 width=10) (actual time=0.021..0.031 rows=40 loops=1)
+               Index Cond: (user_id = '1'::text)
+               Heap Fetches: 0
+               Buffers: shared hit=20
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.120 ms
+ Execution Time: 0.077 ms
+(16 rows)
+
+=== request_24h_before_4: generic plan
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.76..2.80 rows=17 width=10) (actual time=0.044..0.045 rows=18 loops=1)
+   Sort Key: (max(created_at)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=20
+   ->  GroupAggregate  (cost=0.43..2.41 rows=17 width=10) (actual time=0.022..0.037 rows=18 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=20
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..2.06 rows=36 width=10) (actual time=0.017..0.025 rows=40 loops=1)
+               Index Cond: (user_id = ($1)::text)
+               Heap Fetches: 0
+               Buffers: shared hit=20
+ Planning Time: 0.089 ms
+ Execution Time: 0.065 ms
+(13 rows)
+
+=== request_24h_before_4: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_4 |             5 |            5
+(1 row)
+
+=== request_24h_before_5: custom plan
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=66239.32..76508.14 rows=513441 width=16) (actual time=167.890..247.131 rows=1441 loops=1)
+   Group Key: (date_trunc('minute'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=66239.32..67522.92 rows=513441 width=8) (actual time=167.875..207.780 rows=500000 loops=1)
+         Sort Key: (date_trunc('minute'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..13527.85 rows=513441 width=8) (actual time=0.020..121.545 rows=500000 loops=1)
+               Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.112 ms
+ Execution Time: 248.149 ms
+(16 rows)
+
+=== request_24h_before_5: generic plan
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=1695.40..2045.38 rows=17499 width=16) (actual time=170.565..256.062 rows=1441 loops=1)
+   Group Key: (date_trunc('minute'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=1695.40..1739.15 rows=17499 width=8) (actual time=170.550..211.665 rows=500000 loops=1)
+         Sort Key: (date_trunc('minute'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..462.16 rows=17499 width=8) (actual time=0.048..123.362 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.234 ms
+ Execution Time: 257.079 ms
+(13 rows)
+
+=== request_24h_before_5: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_5 |             5 |            5
+(1 row)
+
+=== request_24h_before_6: custom plan
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=66239.32..76508.14 rows=513441 width=16) (actual time=169.577..278.287 rows=86400 loops=1)
+   Group Key: (date_trunc('second'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=66239.32..67522.92 rows=513441 width=8) (actual time=169.560..213.280 rows=500000 loops=1)
+         Sort Key: (date_trunc('second'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..13527.85 rows=513441 width=8) (actual time=0.022..122.738 rows=500000 loops=1)
+               Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.137 ms
+ Execution Time: 283.173 ms
+(16 rows)
+
+=== request_24h_before_6: generic plan
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=1695.40..2045.38 rows=17499 width=16) (actual time=169.680..274.912 rows=86400 loops=1)
+   Group Key: (date_trunc('second'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=1695.40..1739.15 rows=17499 width=8) (actual time=169.665..212.308 rows=500000 loops=1)
+         Sort Key: (date_trunc('second'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..462.16 rows=17499 width=8) (actual time=0.033..122.807 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.169 ms
+ Execution Time: 279.657 ms
+(13 rows)
+
+=== request_24h_before_6: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_6 |             5 |            5
+(1 row)
+
+=== request_24h_before_7: custom plan
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=17395.78..17395.80 rows=5 width=13) (actual time=286.125..286.129 rows=5 loops=1)
+   Buffers: shared hit=1920
+   ->  Sort  (cost=17395.78..17638.58 rows=97120 width=13) (actual time=286.123..286.125 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1920
+         ->  HashAggregate  (cost=14811.46..15782.66 rows=97120 width=13) (actual time=250.197..272.228 rows=99321 loops=1)
+               Group Key: user_id
+               Batches: 1  Memory Usage: 9489kB
+               Buffers: shared hit=1920
+               ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..12244.25 rows=513441 width=5) (actual time=0.020..61.761 rows=500000 loops=1)
+                     Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+                     Heap Fetches: 0
+                     Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.145 ms
+ Execution Time: 286.721 ms
+(19 rows)
+
+=== request_24h_before_7: generic plan
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1787.87..1791.88 rows=1605 width=13) (actual time=284.638..284.642 rows=5 loops=1)
+   Buffers: shared hit=1920
+   ->  Sort  (cost=1787.87..1828.00 rows=16054 width=13) (actual time=284.635..284.637 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1920
+         ->  HashAggregate  (cost=505.91..666.45 rows=16054 width=13) (actual time=244.173..269.340 rows=99321 loops=1)
+               Group Key: user_id
+               Batches: 1  Memory Usage: 9489kB
+               Buffers: shared hit=1920
+               ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..418.41 rows=17499 width=5) (actual time=0.031..60.556 rows=500000 loops=1)
+                     Index Cond: ((created_at >= $1) AND (created_at <= $2))
+                     Heap Fetches: 0
+                     Buffers: shared hit=1920
+ Planning Time: 0.158 ms
+ Execution Time: 284.801 ms
+(16 rows)
+
+=== request_24h_before_7: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_7 |             5 |            5
+(1 row)
+
+=== request_24h_before_8: custom plan
+                                                                                          QUERY PLAN                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=45584.97..45584.98 rows=5 width=10) (actual time=93.171..95.446 rows=5 loops=1)
+   Buffers: shared hit=13065
+   ->  Sort  (cost=45584.97..45585.02 rows=20 width=10) (actual time=93.169..95.443 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=13065
+         ->  Finalize GroupAggregate  (cost=45579.57..45584.63 rows=20 width=10) (actual time=93.137..95.434 rows=20 loops=1)
+               Group Key: room_id
+               Buffers: shared hit=13065
+               ->  Gather Merge  (cost=45579.57..45584.23 rows=40 width=10) (actual time=93.129..95.417 rows=60 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=13065
+                     ->  Sort  (cost=44579.54..44579.59 rows=20 width=10) (actual time=88.639..88.643 rows=20 loops=3)
+                           Sort Key: room_id
+                           Sort Method: quicksort  Memory: 25kB
+                           Buffers: shared hit=13065
+                           Worker 0:  Sort Method: quicksort  Memory: 25kB
+                           Worker 1:  Sort Method: quicksort  Memory: 25kB
+                           ->  Partial HashAggregate  (cost=44578.91..44579.11 rows=20 width=10) (actual time=88.581..88.586 rows=20 loops=3)
+                                 Group Key: room_id
+                                 Batches: 1  Memory Usage: 24kB
+                                 Buffers: shared hit=13049
+                                 Worker 0:  Batches: 1  Memory Usage: 24kB
+                                 Worker 1:  Batches: 1  Memory Usage: 24kB
+                                 ->  Parallel Index Scan using idx_messages_time_user on messages  (cost=0.43..43509.24 rows=213934 width=2) (actual time=0.025..41.521 rows=166667 loops=3)
+                                       Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+                                       Buffers: shared hit=13049
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.147 ms
+ Execution Time: 95.495 ms
+(33 rows)
+
+=== request_24h_before_8: generic plan
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7450.66..7450.67 rows=2 width=10) (actual time=208.877..208.881 rows=5 loops=1)
+   Buffers: shared hit=11330
+   ->  Sort  (cost=7450.66..7450.71 rows=20 width=10) (actual time=208.875..208.877 rows=5 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=11330
+         ->  HashAggregate  (cost=7450.03..7450.23 rows=20 width=10) (actual time=208.857..208.861 rows=20 loops=1)
+               Group Key: room_id
+               Batches: 1  Memory Usage: 24kB
+               Buffers: shared hit=11330
+               ->  Index Scan using idx_messages_time_user on messages  (cost=0.43..7362.53 rows=17499 width=2) (actual time=0.026..98.946 rows=500000 loops=1)
+                     Index Cond: ((created_at >= $1) AND (created_at <= $2))
+                     Buffers: shared hit=11330
+ Planning Time: 0.165 ms
+ Execution Time: 208.926 ms
+(15 rows)
+
+=== request_24h_before_8: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_8 |             5 |            5
+(1 row)
+
+=== request_24h_before_9: custom plan
+                                                                                           QUERY PLAN                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.03..2.04 rows=4 width=10) (actual time=0.031..0.032 rows=3 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  GroupAggregate  (cost=0.43..1.99 rows=4 width=10) (actual time=0.024..0.026 rows=3 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=4
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..1.93 rows=5 width=2) (actual time=0.019..0.020 rows=5 loops=1)
+               Index Cond: ((user_id = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=4
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.143 ms
+ Execution Time: 0.054 ms
+(16 rows)
+
+=== request_24h_before_9: generic plan
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.91..1.92 rows=1 width=10) (actual time=0.038..0.039 rows=3 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  GroupAggregate  (cost=0.43..1.90 rows=1 width=10) (actual time=0.029..0.033 rows=3 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=4
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..1.89 rows=1 width=2) (actual time=0.025..0.027 rows=5 loops=1)
+               Index Cond: ((user_id = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+               Heap Fetches: 0
+               Buffers: shared hit=4
+ Planning Time: 0.151 ms
+ Execution Time: 0.063 ms
+(13 rows)
+
+=== request_24h_before_9: plan cache choice after 10 executions
+         name         | generic_plans | custom_plans 
+----------------------+---------------+--------------
+ request_24h_before_9 |             5 |            5
+(1 row)
+
+=== request_24h_after_1: custom plan
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..863.64 rows=1000 width=109) (actual time=0.024..1.044 rows=1000 loops=1)
+   Buffers: shared hit=349
+   ->  Index Scan using idx_messages_room_time on messages  (cost=0.43..21983.73 rows=25467 width=109) (actual time=0.023..0.847 rows=1000 loops=1)
+         Index Cond: (((room_id)::text = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Buffers: shared hit=349
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.125 ms
+ Execution Time: 1.159 ms
+(10 rows)
+
+=== request_24h_after_1: generic plan
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..90.18 rows=88 width=109) (actual time=0.023..0.966 rows=1000 loops=1)
+   Buffers: shared hit=349
+   ->  Index Scan using idx_messages_room_time on messages  (cost=0.43..892.82 rows=875 width=109) (actual time=0.022..0.794 rows=1000 loops=1)
+         Index Cond: (((room_id)::text = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+         Buffers: shared hit=349
+ Planning Time: 0.123 ms
+ Execution Time: 1.083 ms
+(7 rows)
+
+=== request_24h_after_1: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_1 |             5 |            5
+(1 row)
+
+=== request_24h_after_2: custom plan
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.54 rows=5 width=109) (actual time=0.022..0.033 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan using idx_messages_user_time on messages  (cost=0.43..6.54 rows=5 width=109) (actual time=0.021..0.031 rows=5 loops=1)
+         Index Cond: (((user_id)::text = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Buffers: shared hit=8
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.175 ms
+ Execution Time: 0.050 ms
+(10 rows)
+
+=== request_24h_after_2: generic plan
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.45 rows=1 width=109) (actual time=0.019..0.027 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan using idx_messages_user_time on messages  (cost=0.43..2.45 rows=1 width=109) (actual time=0.017..0.024 rows=5 loops=1)
+         Index Cond: (((user_id)::text = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+         Buffers: shared hit=8
+ Planning Time: 0.139 ms
+ Execution Time: 0.048 ms
+(7 rows)
+
+=== request_24h_after_2: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_2 |             5 |            5
+(1 row)
+
+=== request_24h_after_3: custom plan
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=54894.73..54894.74 rows=1 width=8) (actual time=304.753..304.755 rows=1 loops=1)
+   Buffers: shared hit=62940
+   ->  Index Only Scan using idx_messages_user_time on messages  (cost=0.43..53611.13 rows=513441 width=5) (actual time=0.026..242.421 rows=500000 loops=1)
+         Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+         Heap Fetches: 0
+         Buffers: shared hit=62940
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.114 ms
+ Execution Time: 304.788 ms
+(11 rows)
+
+=== request_24h_after_3: generic plan
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1739.15..1739.16 rows=1 width=8) (actual time=1146.397..1146.399 rows=1 loops=1)
+   Buffers: shared hit=1920, temp read=607 written=609
+   ->  Sort  (cost=1651.65..1695.40 rows=17499 width=5) (actual time=985.564..1097.242 rows=500000 loops=1)
+         Sort Key: user_id
+         Sort Method: external merge  Disk: 4856kB
+         Buffers: shared hit=1920, temp read=607 written=609
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..418.41 rows=17499 width=5) (actual time=0.035..60.183 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.166 ms
+ Execution Time: 1147.206 ms
+(12 rows)
+
+=== request_24h_after_3: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_3 |             5 |            5
+(1 row)
+
+=== request_24h_after_4: custom plan
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.76..2.80 rows=17 width=10) (actual time=0.080..0.082 rows=18 loops=1)
+   Sort Key: (max(created_at)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=20
+   ->  GroupAggregate  (cost=0.43..2.41 rows=17 width=10) (actual time=0.036..0.068 rows=18 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=20
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..2.06 rows=36 width=10) (actual time=0.028..0.042 rows=40 loops=1)
+               Index Cond: (user_id = '1'::text)
+               Heap Fetches: 0
+               Buffers: shared hit=20
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning Time: 0.119 ms
+ Execution Time: 0.108 ms
+(14 rows)
+
+=== request_24h_after_4: generic plan
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.76..2.80 rows=17 width=10) (actual time=0.071..0.073 rows=18 loops=1)
+   Sort Key: (max(created_at)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=20
+   ->  GroupAggregate  (cost=0.43..2.41 rows=17 width=10) (actual time=0.030..0.061 rows=18 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=20
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..2.06 rows=36 width=10) (actual time=0.023..0.036 rows=40 loops=1)
+               Index Cond: (user_id = ($1)::text)
+               Heap Fetches: 0
+               Buffers: shared hit=20
+ Planning Time: 0.115 ms
+ Execution Time: 0.097 ms
+(13 rows)
+
+=== request_24h_after_4: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_4 |             5 |            5
+(1 row)
+
+=== request_24h_after_5: custom plan
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_mv_messages_per_minute_bucket on mv_messages_per_minute  (cost=0.28..43.06 rows=1439 width=16) (actual time=0.029..0.261 rows=1439 loops=1)
+   Index Cond: ((bucket >= date_trunc('minute'::text, '2026-12-12 13:04:59+00'::timestamp with time zone)) AND (bucket <= date_trunc('minute'::text, '2026-12-13 13:04:59+00'::timestamp with time zone)))
+   Buffers: shared hit=14
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.135 ms
+ Execution Time: 0.392 ms
+(8 rows)
+
+=== request_24h_after_5: generic plan
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_mv_messages_per_minute_bucket on mv_messages_per_minute  (cost=0.28..2.46 rows=7 width=16) (actual time=0.025..0.265 rows=1439 loops=1)
+   Index Cond: ((bucket >= date_trunc('minute'::text, $1)) AND (bucket <= date_trunc('minute'::text, $2)))
+   Buffers: shared hit=14
+ Planning Time: 0.077 ms
+ Execution Time: 0.348 ms
+(5 rows)
+
+=== request_24h_after_5: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_5 |             5 |            5
+(1 row)
+
+=== request_24h_after_6: custom plan
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=66239.32..76508.14 rows=513441 width=16) (actual time=171.753..308.774 rows=86400 loops=1)
+   Group Key: (date_trunc('second'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=66239.32..67522.92 rows=513441 width=8) (actual time=171.733..225.511 rows=500000 loops=1)
+         Sort Key: (date_trunc('second'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..13527.85 rows=513441 width=8) (actual time=0.030..124.399 rows=500000 loops=1)
+               Index Cond: ((created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.184 ms
+ Execution Time: 314.372 ms
+(16 rows)
+
+=== request_24h_after_6: generic plan
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=1695.40..2045.38 rows=17499 width=16) (actual time=281.855..393.822 rows=86400 loops=1)
+   Group Key: (date_trunc('second'::text, created_at))
+   Buffers: shared hit=1920, temp read=734 written=735
+   ->  Sort  (cost=1695.40..1739.15 rows=17499 width=8) (actual time=281.840..326.762 rows=500000 loops=1)
+         Sort Key: (date_trunc('second'::text, created_at))
+         Sort Method: external merge  Disk: 5872kB
+         Buffers: shared hit=1920, temp read=734 written=735
+         ->  Index Only Scan using idx_messages_time_user on messages  (cost=0.43..462.16 rows=17499 width=8) (actual time=0.035..207.159 rows=500000 loops=1)
+               Index Cond: ((created_at >= $1) AND (created_at <= $2))
+               Heap Fetches: 0
+               Buffers: shared hit=1920
+ Planning Time: 0.157 ms
+ Execution Time: 398.810 ms
+(13 rows)
+
+=== request_24h_after_6: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_6 |             5 |            5
+(1 row)
+
+=== request_24h_after_7: custom plan
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3218.82..3218.83 rows=5 width=13) (actual time=19.146..19.150 rows=5 loops=1)
+   Buffers: shared hit=576
+   ->  Sort  (cost=3218.82..3467.11 rows=99318 width=13) (actual time=19.144..19.146 rows=5 loops=1)
+         Sort Key: message_count DESC, user_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=576
+         ->  Seq Scan on mv_top_users  (cost=0.00..1569.18 rows=99318 width=13) (actual time=0.011..7.095 rows=99318 loops=1)
+               Buffers: shared hit=576
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning Time: 0.050 ms
+ Execution Time: 19.175 ms
+(11 rows)
+
+=== request_24h_after_7: generic plan
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=9812.46..9837.29 rows=9932 width=13) (actual time=15.606..15.610 rows=5 loops=1)
+   Buffers: shared hit=576
+   ->  Sort  (cost=9812.46..10060.75 rows=99318 width=13) (actual time=15.586..15.588 rows=5 loops=1)
+         Sort Key: message_count DESC, user_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=576
+         ->  Seq Scan on mv_top_users  (cost=0.00..1569.18 rows=99318 width=13) (actual time=0.009..6.011 rows=99318 loops=1)
+               Buffers: shared hit=576
+ Planning Time: 0.080 ms
+ Execution Time: 15.640 ms
+(10 rows)
+
+=== request_24h_after_7: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_7 |             0 |           10
+(1 row)
+
+=== request_24h_after_8: custom plan
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.53..1.54 rows=5 width=10) (actual time=0.037..0.038 rows=5 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.53..1.58 rows=20 width=10) (actual time=0.036..0.037 rows=5 loops=1)
+         Sort Key: message_count DESC, room_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1
+         ->  Seq Scan on mv_top_rooms  (cost=0.00..1.20 rows=20 width=10) (actual time=0.026..0.027 rows=20 loops=1)
+               Buffers: shared hit=1
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning Time: 0.045 ms
+ Execution Time: 0.048 ms
+(11 rows)
+
+=== request_24h_after_8: generic plan
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.63..1.64 rows=2 width=10) (actual time=0.015..0.016 rows=5 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.63..1.68 rows=20 width=10) (actual time=0.014..0.014 rows=5 loops=1)
+         Sort Key: message_count DESC, room_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1
+         ->  Seq Scan on mv_top_rooms  (cost=0.00..1.20 rows=20 width=10) (actual time=0.006..0.007 rows=20 loops=1)
+               Buffers: shared hit=1
+ Planning Time: 0.038 ms
+ Execution Time: 0.027 ms
+(10 rows)
+
+=== request_24h_after_8: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_8 |             5 |            5
+(1 row)
+
+=== request_24h_after_9: custom plan
+                                                                                           QUERY PLAN                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.03..2.04 rows=4 width=10) (actual time=0.033..0.034 rows=3 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  GroupAggregate  (cost=0.43..1.99 rows=4 width=10) (actual time=0.027..0.030 rows=3 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=4
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..1.93 rows=5 width=2) (actual time=0.022..0.023 rows=5 loops=1)
+               Index Cond: ((user_id = '1'::text) AND (created_at >= '2026-12-12 13:04:59+00'::timestamp with time zone) AND (created_at <= '2026-12-13 13:04:59+00'::timestamp with time zone))
+               Heap Fetches: 0
+               Buffers: shared hit=4
+ Settings: effective_cache_size = '4754MB', effective_io_concurrency = '39', maintenance_io_concurrency = '39', random_page_cost = '1', work_mem = '7MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.129 ms
+ Execution Time: 0.054 ms
+(16 rows)
+
+=== request_24h_after_9: generic plan
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.91..1.92 rows=1 width=10) (actual time=0.029..0.030 rows=3 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  GroupAggregate  (cost=0.43..1.90 rows=1 width=10) (actual time=0.024..0.026 rows=3 loops=1)
+         Group Key: room_id
+         Buffers: shared hit=4
+         ->  Index Only Scan using idx_messages_user_room_time on messages  (cost=0.43..1.89 rows=1 width=2) (actual time=0.020..0.022 rows=5 loops=1)
+               Index Cond: ((user_id = ($1)::text) AND (created_at >= $2) AND (created_at <= $3))
+               Heap Fetches: 0
+               Buffers: shared hit=4
+ Planning Time: 0.097 ms
+ Execution Time: 0.048 ms
+(13 rows)
+
+=== request_24h_after_9: plan cache choice after 10 executions
+        name         | generic_plans | custom_plans 
+---------------------+---------------+--------------
+ request_24h_after_9 |             5 |            5
+(1 row)
+

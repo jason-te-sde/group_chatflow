@@ -1,0 +1,15 @@
+pgbench (17.12 (Ubuntu 17.12-1.pgdg24.04+1))
+transaction type: /root/chatflow/database/benchmark/queries/per_minute.after.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 20
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 106922
+number of failed transactions: 0 (0.000%)
+latency average = 5.581 ms
+initial connection time = 176.258 ms
+tps = 3583.504431 (without initial connection time)
+statement latencies in milliseconds and failures:
+         5.566           0  SELECT bucket, message_count AS cnt

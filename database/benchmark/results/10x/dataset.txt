@@ -1,0 +1,11 @@
+dataset: 10x
+messages_per_day: 5000000
+days: 7
+rows: 35000000
+seed: 1
+t_ref: 2026-12-13T13:47:51+00:00
+insert_seconds: 195
+index_seconds: 364
+vacuum_seconds: 23
+views_seconds: 8
+views_built_at: 2026-12-13T13:57:41Z

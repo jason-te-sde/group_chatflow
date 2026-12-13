@@ -1,0 +1,9 @@
+started: 2026-12-13T13:04:59Z
+client: Linux 6.8.0-149-generic x86_64, 4 CPUs
+model name	: Intel(R) Xeon(R) Platinum 8280 CPU @ 2.70GHz
+pgbench (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)
+psql (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)
+commit: 19eb816bd81b7b2802235583ab32b95b8ff52fdb dirty=0
+PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3), 64-bit
+parameters: DATASETS=1x:500000 10x:5000000 DAYS=7 SEED=1 RUN_SECONDS=30 WARMUP_SECONDS=10 REPEATS=3 CLIENT_LEVELS=1 20
+finished: 2026-12-13T14:51:03Z

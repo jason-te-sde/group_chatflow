@@ -1,0 +1,23 @@
+pgbench (17.12 (Ubuntu 17.12-1.pgdg24.04+1))
+transaction type: /root/chatflow/database/benchmark/queries/request_24h.after.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 20
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 40
+number of failed transactions: 0 (0.000%)
+latency average = 24304.966 ms
+initial connection time = 157.032 ms
+tps = 0.822877 (without initial connection time)
+statement latencies in milliseconds and failures:
+        13.259           0  SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at
+         5.188           0  SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at
+     12721.876           0  SELECT COUNT(DISTINCT user_id) AS cnt
+         7.250           0  SELECT room_id, MAX(created_at) AS last_activity
+         7.530           0  SELECT bucket, message_count AS cnt
+     11112.546           0  SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt
+        57.136           0  SELECT user_id AS id, message_count AS cnt
+         4.861           0  SELECT room_id AS id, message_count AS cnt
+         3.338           0  SELECT room_id AS id, COUNT(*) AS cnt

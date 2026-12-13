@@ -1,0 +1,17 @@
+pgbench (17.12 (Ubuntu 17.12-1.pgdg24.04+1))
+transaction type: /root/chatflow/database/benchmark/queries/refresh.sql
+scaling factor: 1
+query mode: simple
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+number of transactions per client: 5
+number of transactions actually processed: 5/5
+number of failed transactions: 0 (0.000%)
+latency average = 5634.838 ms
+initial connection time = 19.901 ms
+tps = 0.177467 (without initial connection time)
+statement latencies in milliseconds and failures:
+      2601.203           0  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_users;
+      1186.728           0  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_rooms;
+      1846.852           0  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_messages_per_minute;
