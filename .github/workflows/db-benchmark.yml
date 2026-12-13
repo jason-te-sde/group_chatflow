@@ -39,13 +39,10 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest -v
 
-      - name: Install the PostgreSQL 17 client (psql, pgbench)
+      - name: Install psql and pgbench 17 (same script as the client machine)
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q postgresql-common
-          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get install -y -q postgresql-client-17
-          pgbench --version
+          sudo bash database/benchmark/setup-client.sh
+          pgbench --version | grep -q ' 17\.'
 
       - name: Smoke run (tiny dataset, 1-second runs; not results)
         env:
