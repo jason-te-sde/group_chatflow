@@ -274,3 +274,17 @@ insert, index, vacuum and view times in `dataset.txt`. The 55 minutes cover
 the 40 minutes of query runs plus the agreement, refresh and plan steps. If the
 estimate misses that time, `10x` is stopped and reported as not measured. It is
 not shortened or run with other parameters.
+
+### 2026-12-13, after the run: per-transaction logs kept outside the repository
+
+The run wrote 136 MB of gzipped per-transaction pgbench logs (`*.log.gz`).
+That is too large for this repository, so they are not committed, contrary to
+the `results/` row in section 13. `results/SHA256SUMS` lists the checksum of
+every file the run wrote, logs included. `results/summary.json` was computed
+from the full set before the logs were left out. The measurement itself is
+unchanged.
+
+Also recorded: before the measured run started, `setup-client.sh` was fixed to
+install pgbench from the `postgresql-17` package, because on Ubuntu
+`postgresql-client-17` does not contain it (`19eb816`). The measured run used
+that commit with a clean tree.

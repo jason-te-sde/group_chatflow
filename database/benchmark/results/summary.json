@@ -1,0 +1,1510 @@
+{
+  "10x": {
+    "cases": {
+      "per_minute_1h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.174,
+            "median_tps": 5292.054013,
+            "n": 482242,
+            "p50_ms": 0.172,
+            "p95_ms": 0.259,
+            "p99_ms": 0.315,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.18466666666666667,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.629,
+            "median_tps": 28381.271174,
+            "n": 2574362,
+            "p50_ms": 0.615,
+            "p95_ms": 1.284,
+            "p99_ms": 2.14,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.6906666666666667,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 59.828,
+            "median_tps": 14.731656,
+            "n": 1345,
+            "p50_ms": 59.934,
+            "p95_ms": 102.713,
+            "p99_ms": 129.763,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 66.99133333333333,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 329.259,
+            "median_tps": 57.120714,
+            "n": 5090,
+            "p50_ms": 333.653,
+            "p95_ms": 485.944,
+            "p99_ms": 556.864,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 353.65866666666665,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "per_minute_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.867,
+            "median_tps": 989.952251,
+            "n": 88570,
+            "p50_ms": 0.873,
+            "p95_ms": 1.548,
+            "p99_ms": 1.703,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 1.0126666666666666,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 4.756,
+            "median_tps": 3252.638531,
+            "n": 293275,
+            "p50_ms": 4.702,
+            "p95_ms": 13.312,
+            "p99_ms": 16.307,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 6.098333333333334,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 1953.424,
+            "median_tps": 0.507184,
+            "n": 47,
+            "p50_ms": 1927.205,
+            "p95_ms": 2388.695,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 1981.6066666666666,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 10842.305,
+            "median_tps": 1.768019,
+            "n": 184,
+            "p50_ms": 10666.928,
+            "p95_ms": 12740.914,
+            "p99_ms": 13592.065,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 10664.559666666666,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "request_1h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 673.314,
+            "median_tps": 1.418109,
+            "n": 131,
+            "p50_ms": 673.314,
+            "p95_ms": 892.356,
+            "p99_ms": 929.133,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.4050000000000002,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.2786666666666667,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 460.246,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.7106666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 0.339,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 73.932,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 119.001,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 36.687666666666665,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 0.45666666666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 4203.802,
+            "median_tps": 4.72529,
+            "n": 458,
+            "p50_ms": 4158.91,
+            "p95_ms": 4664.485,
+            "p99_ms": 4882.869,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 9.567333333333334,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 4.892,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 2724.028,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 5.205666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 3.5113333333333334,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 385.309,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 699.9553333333333,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 279.992,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 2.9506666666666668,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 740.655,
+            "median_tps": 1.332271,
+            "n": 121,
+            "p50_ms": 738.999,
+            "p95_ms": 895.047,
+            "p99_ms": 965.608,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.4739999999999998,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.29233333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 455.08233333333334,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.6823333333333333,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 67.405,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 71.56266666666667,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 114.98566666666666,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 36.117333333333335,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 0.494,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 4580.502,
+            "median_tps": 4.293868,
+            "n": 412,
+            "p50_ms": 4617.553,
+            "p95_ms": 5317.548,
+            "p99_ms": 5587.184,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 9.572,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 5.038,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 2804.217,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 5.58,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 372.82966666666664,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 396.36833333333334,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 709.497,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 295.40066666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 3.0166666666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "request_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 4336.869,
+            "median_tps": 0.169483,
+            "n": 18,
+            "p50_ms": 4315.139,
+            "p95_ms": 14054.586,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.715,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.6593333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 3893.1476666666667,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 1.035,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 1.2706666666666666,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 1924.1453333333334,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 12.156666666666666,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 0.525,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 0.569,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 24530.73,
+            "median_tps": 0.806393,
+            "n": 120,
+            "p50_ms": 24361.333,
+            "p95_ms": 25735.903,
+            "p99_ms": 26494.515,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 13.834666666666667,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 5.0986666666666665,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 13294.158,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 6.801666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 6.626666666666667,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 11087.190333333334,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 56.208666666666666,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 4.955333333333333,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 3.4323333333333332,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 9482.131,
+            "median_tps": 0.104582,
+            "n": 11,
+            "p50_ms": 9544.842,
+            "p95_ms": 11124.625,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 4.243333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 1.1243333333333334,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 2998.081,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 1.1496666666666666,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 1971.069,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 1960.8143333333333,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 922.9953333333334,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 2090.968,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 1.0016666666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 59590.814,
+            "median_tps": 0.332844,
+            "n": 60,
+            "p50_ms": 58947.581,
+            "p95_ms": 61432.112,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 20.574333333333335,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 5.289666666666666,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 12800.734666666667,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 7.97,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 10512.679666666667,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 11497.848,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 13078.174333333334,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 10287.281666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 2.8993333333333333,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "top_rooms_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.122,
+            "median_tps": 7602.410334,
+            "n": 695202,
+            "p50_ms": 0.12,
+            "p95_ms": 0.169,
+            "p99_ms": 0.213,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.128,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.38,
+            "median_tps": 46448.918521,
+            "n": 4233932,
+            "p50_ms": 0.371,
+            "p95_ms": 0.746,
+            "p99_ms": 1.216,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.41933333333333334,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 645.832,
+            "median_tps": 1.320066,
+            "n": 119,
+            "p50_ms": 643.006,
+            "p95_ms": 1477.397,
+            "p99_ms": 2285.842,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 761.437,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 13135.832,
+            "median_tps": 1.618266,
+            "n": 189,
+            "p50_ms": 12837.053,
+            "p95_ms": 14271.531,
+            "p99_ms": 14756.533,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 12113.834333333334,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "top_users_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 9.968,
+            "median_tps": 87.449144,
+            "n": 7802,
+            "p50_ms": 10.005,
+            "p95_ms": 19.694,
+            "p99_ms": 25.912,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 11.524,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 52.546,
+            "median_tps": 338.499603,
+            "n": 30549,
+            "p50_ms": 51.954,
+            "p95_ms": 99.476,
+            "p99_ms": 125.78,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 58.73533333333334,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 2131.066,
+            "median_tps": 0.552922,
+            "n": 51,
+            "p50_ms": 2125.581,
+            "p95_ms": 2445.276,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 1824.9233333333334,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 15387.641,
+            "median_tps": 1.462352,
+            "n": 139,
+            "p50_ms": 15413.6,
+            "p95_ms": 16168.987,
+            "p99_ms": 16413.681,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 13475.718,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      }
+    },
+    "refresh": {
+      "failed": 0,
+      "flagged_runs": [],
+      "median_run_p50_ms": 5699.047,
+      "median_tps": 0.177467,
+      "n": 5,
+      "p50_ms": 5699.047,
+      "p95_ms": 5826.431,
+      "p99_ms": null,
+      "runs": 1,
+      "statements": [
+        {
+          "latency_ms": 2601.203,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_users;"
+        },
+        {
+          "latency_ms": 1186.728,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_rooms;"
+        },
+        {
+          "latency_ms": 1846.852,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_messages_per_minute;"
+        }
+      ],
+      "valid": true
+    }
+  },
+  "1x": {
+    "cases": {
+      "per_minute_1h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.169,
+            "median_tps": 5458.82315,
+            "n": 488722,
+            "p50_ms": 0.171,
+            "p95_ms": 0.253,
+            "p99_ms": 0.312,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.18233333333333332,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.565,
+            "median_tps": 30785.655173,
+            "n": 2791891,
+            "p50_ms": 0.56,
+            "p95_ms": 1.174,
+            "p99_ms": 1.914,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.636,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 6.093,
+            "median_tps": 149.641652,
+            "n": 13334,
+            "p50_ms": 6.107,
+            "p95_ms": 11.091,
+            "p99_ms": 14.193,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 6.742666666666667,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 33.111,
+            "median_tps": 533.419095,
+            "n": 49476,
+            "p50_ms": 32.69,
+            "p95_ms": 62.284,
+            "p99_ms": 75.334,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 36.369,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "per_minute_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.841,
+            "median_tps": 1082.86533,
+            "n": 96765,
+            "p50_ms": 0.841,
+            "p95_ms": 1.486,
+            "p99_ms": 1.642,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.927,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 4.146,
+            "median_tps": 3653.361921,
+            "n": 330013,
+            "p50_ms": 3.903,
+            "p95_ms": 12.232,
+            "p99_ms": 15.401,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 5.414,
+                "sql": "SELECT bucket, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 170.851,
+            "median_tps": 5.567731,
+            "n": 494,
+            "p50_ms": 171.227,
+            "p95_ms": 253.669,
+            "p99_ms": 312.308,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 182.69766666666666,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 957.56,
+            "median_tps": 19.906971,
+            "n": 1804,
+            "p50_ms": 965.954,
+            "p95_ms": 1263.384,
+            "p99_ms": 1441.905,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 1004.31,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "request_1h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 65.562,
+            "median_tps": 14.121776,
+            "n": 1268,
+            "p50_ms": 65.905,
+            "p95_ms": 101.744,
+            "p99_ms": 119.232,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.1193333333333335,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.22866666666666666,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 38.205666666666666,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.471,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 0.286,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 9.180666666666667,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 12.437999999999999,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 7.7443333333333335,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 0.38966666666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 372.847,
+            "median_tps": 50.967933,
+            "n": 4596,
+            "p50_ms": 372.728,
+            "p95_ms": 508.649,
+            "p99_ms": 565.083,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 6.088333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 3.4576666666666664,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 209.46800000000002,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 3.8546666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 2.7796666666666665,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 44.666333333333334,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 77.47366666666666,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 40.127,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 3.5036666666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 71.934,
+            "median_tps": 13.008155,
+            "n": 1180,
+            "p50_ms": 72.128,
+            "p95_ms": 101.942,
+            "p99_ms": 124.247,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.106,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.22533333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 37.55266666666667,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.4666666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 6.930666666666667,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 9.145333333333333,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 11.916333333333334,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 7.579666666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 0.38133333333333336,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 422.84,
+            "median_tps": 45.16142,
+            "n": 4033,
+            "p50_ms": 424.858,
+            "p95_ms": 603.262,
+            "p99_ms": 687.794,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 7.062333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 3.3196666666666665,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 220.225,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 3.800666666666667,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 35.772333333333336,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 53.23,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 79.009,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 42.48166666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 3.667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "request_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 1306.934,
+            "median_tps": 0.847068,
+            "n": 77,
+            "p50_ms": 1310.741,
+            "p95_ms": 1561.277,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.1966666666666668,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.3,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 938.437,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.5606666666666666,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 1.1053333333333335,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 237.37833333333333,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 9.828666666666667,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 0.3903333333333333,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 0.30566666666666664,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 2921.484,
+            "median_tps": 4.350688,
+            "n": 432,
+            "p50_ms": 2986.976,
+            "p95_ms": 8633.777,
+            "p99_ms": 9017.243,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 8.193333333333333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 4.367,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 2939.898,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 4.656333333333333,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 4.394,
+                "sql": "SELECT bucket, message_count AS cnt"
+              },
+              {
+                "latency_ms": 1380.5349999999999,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 52.869,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 4.447333333333334,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              },
+              {
+                "latency_ms": 3.006333333333333,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 1842.088,
+            "median_tps": 0.595702,
+            "n": 56,
+            "p50_ms": 1849.622,
+            "p95_ms": 2099.01,
+            "p99_ms": null,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 2.333,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 0.30733333333333335,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 877.272,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 0.61,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 180.29466666666667,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 237.81533333333334,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 229.11633333333333,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 138.73466666666667,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 0.5626666666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 6348.206,
+            "median_tps": 3.065578,
+            "n": 308,
+            "p50_ms": 6230.69,
+            "p95_ms": 7590.957,
+            "p99_ms": 8088.418,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 11.078,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 5.201666666666667,
+                "sql": "SELECT message_id, room_id, user_id, username, message, message_type, server_id, client_ip, created_at"
+              },
+              {
+                "latency_ms": 1446.3903333333333,
+                "sql": "SELECT COUNT(DISTINCT user_id) AS cnt"
+              },
+              {
+                "latency_ms": 5.142333333333333,
+                "sql": "SELECT room_id, MAX(created_at) AS last_activity"
+              },
+              {
+                "latency_ms": 1068.3580000000002,
+                "sql": "SELECT date_trunc('minute', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 1443.502,
+                "sql": "SELECT date_trunc('second', created_at) AS bucket, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 1579.745,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 716.567,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              },
+              {
+                "latency_ms": 3.8316666666666666,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "top_rooms_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.117,
+            "median_tps": 7902.549949,
+            "n": 716279,
+            "p50_ms": 0.116,
+            "p95_ms": 0.161,
+            "p99_ms": 0.205,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.12433333333333334,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 0.383,
+            "median_tps": 46887.558177,
+            "n": 4207816,
+            "p50_ms": 0.379,
+            "p95_ms": 0.736,
+            "p99_ms": 1.173,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 0.42066666666666663,
+                "sql": "SELECT room_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 155.636,
+            "median_tps": 6.303416,
+            "n": 570,
+            "p50_ms": 153.968,
+            "p95_ms": 201.772,
+            "p99_ms": 252.372,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 158.291,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 877.184,
+            "median_tps": 21.965602,
+            "n": 1992,
+            "p50_ms": 887.439,
+            "p95_ms": 1200.893,
+            "p99_ms": 1354.812,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 909.777,
+                "sql": "SELECT room_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      },
+      "top_users_24h": {
+        "after": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 8.761,
+            "median_tps": 104.037273,
+            "n": 9290,
+            "p50_ms": 8.73,
+            "p95_ms": 15.81,
+            "p99_ms": 23.492,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 9.676666666666666,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 45.033,
+            "median_tps": 384.824189,
+            "n": 35213,
+            "p50_ms": 44.277,
+            "p95_ms": 89.096,
+            "p99_ms": 116.92,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 50.976,
+                "sql": "SELECT user_id AS id, message_count AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        },
+        "before": {
+          "1": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 213.727,
+            "median_tps": 4.626247,
+            "n": 413,
+            "p50_ms": 214.016,
+            "p95_ms": 254.736,
+            "p99_ms": 330.768,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 218.45266666666666,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          },
+          "20": {
+            "failed": 0,
+            "flagged_runs": [],
+            "median_run_p50_ms": 1475.605,
+            "median_tps": 13.387045,
+            "n": 1232,
+            "p50_ms": 1468.357,
+            "p95_ms": 1755.928,
+            "p99_ms": 1845.876,
+            "runs": 3,
+            "statements": [
+              {
+                "latency_ms": 1480.4669999999999,
+                "sql": "SELECT user_id AS id, COUNT(*) AS cnt"
+              }
+            ],
+            "valid": true
+          }
+        }
+      }
+    },
+    "refresh": {
+      "failed": 0,
+      "flagged_runs": [],
+      "median_run_p50_ms": 1918.123,
+      "median_tps": 0.526921,
+      "n": 5,
+      "p50_ms": 1918.123,
+      "p95_ms": 2020.631,
+      "p99_ms": null,
+      "runs": 1,
+      "statements": [
+        {
+          "latency_ms": 1557.166,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_users;"
+        },
+        {
+          "latency_ms": 143.082,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_top_rooms;"
+        },
+        {
+          "latency_ms": 197.518,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY mv_messages_per_minute;"
+        }
+      ],
+      "valid": true
+    }
+  }
+}

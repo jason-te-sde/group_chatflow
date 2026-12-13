@@ -1,0 +1,2 @@
+seconds_since_t_ref: 634
+rows aggregated by a refresh now: 4963282

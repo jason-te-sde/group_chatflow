@@ -1,0 +1,15 @@
+pgbench (17.12 (Ubuntu 17.12-1.pgdg24.04+1))
+transaction type: /root/chatflow/database/benchmark/queries/top_rooms.before.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 20
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 62
+number of failed transactions: 0 (0.000%)
+latency average = 12293.844 ms
+initial connection time = 164.062 ms
+tps = 1.626831 (without initial connection time)
+statement latencies in milliseconds and failures:
+     12019.459           0  SELECT room_id AS id, COUNT(*) AS cnt

@@ -1,0 +1,66 @@
+2026-12-13T13:04:59Z 1x: seeding 3500000 rows
+NOTICE:  database "chatflow_1x" does not exist, skipping
+2026-12-13T13:04:59Z 1x: schema, primary key dropped for the load
+2026-12-13T13:05:07Z 1x: inserted 1000000 / 3500000 rows
+2026-12-13T13:05:13Z 1x: inserted 2000000 / 3500000 rows
+2026-12-13T13:05:19Z 1x: inserted 3000000 / 3500000 rows
+2026-12-13T13:05:22Z 1x: inserted 3500000 / 3500000 rows
+2026-12-13T13:05:55Z 1x: loaded and indexed
+2026-12-13T13:06:00Z 1x: agreement recorded
+2026-12-13T13:06:10Z 1x: refresh cost recorded
+2026-12-13T13:14:16Z 1x: clients=1 repeat=1 done
+2026-12-13T13:20:18Z 1x: clients=1 repeat=2 done
+2026-12-13T13:26:22Z 1x: clients=1 repeat=3 done
+2026-12-13T13:34:45Z 1x: clients=20 repeat=1 done
+2026-12-13T13:40:57Z 1x: clients=20 repeat=2 done
+2026-12-13T13:47:10Z 1x: clients=20 repeat=3 done
+2026-12-13T13:47:51Z 1x: plans recorded
+2026-12-13T13:47:51Z 10x: seeding 35000000 rows
+NOTICE:  database "chatflow_10x" does not exist, skipping
+2026-12-13T13:47:51Z 10x: schema, primary key dropped for the load
+2026-12-13T13:47:57Z 10x: inserted 1000000 / 35000000 rows
+2026-12-13T13:48:02Z 10x: inserted 2000000 / 35000000 rows
+2026-12-13T13:48:07Z 10x: inserted 3000000 / 35000000 rows
+2026-12-13T13:48:13Z 10x: inserted 4000000 / 35000000 rows
+2026-12-13T13:48:19Z 10x: inserted 5000000 / 35000000 rows
+2026-12-13T13:48:24Z 10x: inserted 6000000 / 35000000 rows
+2026-12-13T13:48:30Z 10x: inserted 7000000 / 35000000 rows
+2026-12-13T13:48:36Z 10x: inserted 8000000 / 35000000 rows
+2026-12-13T13:48:41Z 10x: inserted 9000000 / 35000000 rows
+2026-12-13T13:48:46Z 10x: inserted 10000000 / 35000000 rows
+2026-12-13T13:48:52Z 10x: inserted 11000000 / 35000000 rows
+2026-12-13T13:48:57Z 10x: inserted 12000000 / 35000000 rows
+2026-12-13T13:49:04Z 10x: inserted 13000000 / 35000000 rows
+2026-12-13T13:49:09Z 10x: inserted 14000000 / 35000000 rows
+2026-12-13T13:49:14Z 10x: inserted 15000000 / 35000000 rows
+2026-12-13T13:49:20Z 10x: inserted 16000000 / 35000000 rows
+2026-12-13T13:49:25Z 10x: inserted 17000000 / 35000000 rows
+2026-12-13T13:49:31Z 10x: inserted 18000000 / 35000000 rows
+2026-12-13T13:49:36Z 10x: inserted 19000000 / 35000000 rows
+2026-12-13T13:49:41Z 10x: inserted 20000000 / 35000000 rows
+2026-12-13T13:49:46Z 10x: inserted 21000000 / 35000000 rows
+2026-12-13T13:49:52Z 10x: inserted 22000000 / 35000000 rows
+2026-12-13T13:49:57Z 10x: inserted 23000000 / 35000000 rows
+2026-12-13T13:50:03Z 10x: inserted 24000000 / 35000000 rows
+2026-12-13T13:50:09Z 10x: inserted 25000000 / 35000000 rows
+2026-12-13T13:50:15Z 10x: inserted 26000000 / 35000000 rows
+2026-12-13T13:50:21Z 10x: inserted 27000000 / 35000000 rows
+2026-12-13T13:50:27Z 10x: inserted 28000000 / 35000000 rows
+2026-12-13T13:50:33Z 10x: inserted 29000000 / 35000000 rows
+2026-12-13T13:50:38Z 10x: inserted 30000000 / 35000000 rows
+2026-12-13T13:50:44Z 10x: inserted 31000000 / 35000000 rows
+2026-12-13T13:50:50Z 10x: inserted 32000000 / 35000000 rows
+2026-12-13T13:50:55Z 10x: inserted 33000000 / 35000000 rows
+2026-12-13T13:51:01Z 10x: inserted 34000000 / 35000000 rows
+2026-12-13T13:51:06Z 10x: inserted 35000000 / 35000000 rows
+2026-12-13T13:57:41Z 10x: loaded and indexed
+2026-12-13T13:58:25Z 10x: agreement recorded
+2026-12-13T13:58:53Z 10x: refresh cost recorded
+2026-12-13T14:07:09Z 10x: clients=1 repeat=1 done
+2026-12-13T14:13:26Z 10x: clients=1 repeat=2 done
+2026-12-13T14:19:45Z 10x: clients=1 repeat=3 done
+2026-12-13T14:30:23Z 10x: clients=20 repeat=1 done
+2026-12-13T14:37:35Z 10x: clients=20 repeat=2 done
+2026-12-13T14:44:53Z 10x: clients=20 repeat=3 done
+2026-12-13T14:51:03Z 10x: plans recorded
+2026-12-13T14:51:03Z all datasets done

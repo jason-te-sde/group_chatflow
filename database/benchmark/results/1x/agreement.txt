@@ -1,0 +1,30 @@
+        agreement_time         
+-------------------------------
+ 2026-12-13 13:05:58.151513+00
+(1 row)
+
+=== messagesPerMinute: before vs after, bucket by bucket
+ label | before_rows | after_rows | differing_buckets |             differences              
+-------+-------------+------------+-------------------+--------------------------------------
+ 1h    |          60 |         60 |                 1 | 2026-12-13 12:05 before=11 after=347
+ 24h   |        1440 |       1440 |                 0 | 
+(2 rows)
+
+=== topUsers (24 hours): before vs after top 5
+ same_counts | same_ids |                   before_top5                    |                    after_top5                    
+-------------+----------+--------------------------------------------------+--------------------------------------------------
+ t           | f        | 82725=18, 99232=18, 24831=17, 43711=17, 83066=17 | 82725=18, 99232=18, 24831=17, 43711=17, 71507=17
+(1 row)
+
+=== topUsers (24 hours): ties at the fifth count, and whole view vs whole raw aggregate
+ fifth_count | users_above_fifth_count | users_at_fifth_count | users_differing_view_vs_raw | raw_users | view_users 
+-------------+-------------------------+----------------------+-----------------------------+-----------+------------
+          17 |                       2 |                    4 |                           0 |     99319 |      99319
+(1 row)
+
+=== topRooms (24 hours): before vs after top 5, and whole view vs whole raw aggregate
+ same_counts | same_ids |                  before_top5                  |                  after_top5                   | rooms_differing_view_vs_raw 
+-------------+----------+-----------------------------------------------+-----------------------------------------------+-----------------------------
+ t           | t        | 3=25323, 19=25254, 8=25135, 16=25127, 2=25115 | 3=25323, 19=25254, 8=25135, 16=25127, 2=25115 |                           0
+(1 row)
+
