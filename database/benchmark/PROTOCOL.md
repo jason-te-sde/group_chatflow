@@ -258,10 +258,19 @@ design.
 | `queries/*.sql` | pgbench scripts, one per case and arm, plus `refresh.sql` |
 | `plans.sql`, `agreement.sql` | section 8 and section 10 |
 | `run.sh` | runs everything against one cluster and writes `results/` |
+| `setup-client.sh` | installs the PostgreSQL 17 client on the client machine |
 | `summarize.py` | reads `results/` and writes `results/summary.json` and the tables in `RESULTS.md` |
 | `test_summarize.py` | unit tests for `summarize.py` |
 | `results/` | raw pgbench output and logs (gzipped), plans, settings, fingerprints |
 
 ## Amendments
 
-None yet.
+### 2026-12-13, before any measured run: time box
+
+The cluster has a booked slot and must be deleted by 16:45Z on 2026-12-13.
+When dataset `1x` finishes, the `10x` dataset runs only if `now + 10 × (1x
+load time) + 55 min` is before 16:20Z. The 1x load time is the sum of its
+insert, index, vacuum and view times in `dataset.txt`. The 55 minutes cover
+the 40 minutes of query runs plus the agreement, refresh and plan steps. If the
+estimate misses that time, `10x` is stopped and reported as not measured. It is
+not shortened or run with other parameters.
