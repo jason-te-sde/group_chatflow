@@ -42,7 +42,11 @@ jobs:
       - name: Install psql and pgbench 17 (same script as the client machine)
         run: |
           sudo bash setup-client.sh
-          pgbench --version | grep -q ' 17\.'
+          # The runner image has a PostgreSQL 16 cluster, and pg_wrapper runs
+          # pgbench at the default cluster's version, so put the 17 binaries
+          # first on PATH for the later steps.
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+          /usr/lib/postgresql/17/bin/pgbench --version | grep -q ' 17\.'
 
       - name: Smoke run (tiny dataset, 1-second runs; not results)
         env:
@@ -77,6 +81,8 @@ jobs:
                       stats = arms[arm][clients]
                       assert stats["runs"] == 2 and stats["n"] > 0 and stats["failed"] == 0, (case, arm, clients, stats)
           assert data["refresh"]["n"] == 5, data["refresh"]
+          environment = (root / "environment.txt").read_text()
+          assert "pgbench (PostgreSQL) 17." in environment, environment
           agreement = (root / "tiny" / "agreement.txt").read_text()
           assert agreement.count("===") == 4 and "ERROR" not in agreement, agreement
           for window, statements in (("1h", 2 * (1 + 9)), ("24h", 2 * (3 + 9))):
